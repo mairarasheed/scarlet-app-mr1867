@@ -13,8 +13,11 @@ Everything else is Django's default. Read it once; you will edit it in Week 6.
 
 import os
 from pathlib import Path
+import dj_database_url
+from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")
 
 # WEEK 5 — secrets stay out of the repository.
 # Locally the fallback is used. On Vercel, set SECRET_KEY in Project → Settings → Environment Variables.
@@ -38,6 +41,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "pages",  # WEEK 5 — our app
+    "operations",
 ]
 
 MIDDLEWARE = [
@@ -70,12 +74,15 @@ TEMPLATES = [
 WSGI_APPLICATION = "django_project.wsgi.application"  # Vercel reads this line to find the app
 
 # Database — untouched this week. Week 6 replaces this block with PostgreSQL (local + Neon).
+
 DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
-    }
+    "default": dj_database_url.config(
+        env="DATABASE_URL",
+        conn_max_age=600,
+        conn_health_checks=True,
+    )
 }
+
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
