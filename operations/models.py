@@ -134,6 +134,9 @@ class Product(models.Model):
 
 
 class Customer(models.Model):
+    WHOLESALE = "Wholesale"
+    RETAIL = "Retail"
+
     customer_id = models.IntegerField(primary_key=True)
     customer_name = models.CharField(max_length=80)
     customer_type = models.CharField(
