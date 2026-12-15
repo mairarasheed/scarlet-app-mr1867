@@ -1,59 +1,126 @@
-# Scarlet Roasters — case-company app (33:136:440, Week 5 starter)
 
-A Django 5.2 project with the company's four public pages — home, catalog, about, contact —
-laid out with Bootstrap and ready to deploy on Vercel. This is the starting point of your
-individual project; Parts 2 and 3 build on it.
+# Scarlet Roasters | Relational Database & Web Application
 
-## Run it on your laptop (5 minutes)
+## Project Overview
+
+Scarlet Roasters is a database-driven web application designed for a fictional coffee roasting and distribution business. The project was developed as part of the Relational Database course at Rutgers Business School.
+
+The application integrates a relational database with a Django web interface to support business operations, including customer management, product inventory, sales orders, shipments, invoicing, and payments.
+
+## Live Demo
+
+[View the Scarlet Roasters Website](https://scarlet-app-mr1867.vercel.app)
+
+## Key Features
+
+- Dynamic coffee product catalog connected to a PostgreSQL database
+- Customer and address management
+- Product and inventory management
+- Sales order processing and order line tracking
+- Shipment, invoice, and payment tracking
+- Employee records and role-based workflows
+- Business rule validation and data integrity
+- Cloud database integration and web application deployment
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming | Python, SQL |
+| Web Framework | Django |
+| Database | PostgreSQL |
+| Frontend | HTML, CSS, Bootstrap |
+| Cloud Database | Neon |
+| Deployment | Vercel |
+| Version Control | Git, GitHub |
+| Development Environment | Visual Studio Code |
+
+## Database Design
+
+The relational database was designed to support interconnected business operations while maintaining data consistency and integrity.
+
+Key database concepts applied throughout the project include:
+
+- Entity-relationship modeling (ERD)
+- Relational database design and normalization
+- Primary and foreign key relationships
+- SQL queries, joins, and aggregations
+- Referential integrity
+- Business rule implementation and validation
+
+## Database Scale
+
+The completed project included the following records:
+
+| Database Entity | Record Count |
+|---|---:|
+| Customers | 92 |
+| Addresses | 93 |
+| Employees | 5 |
+| Coffees | 8 |
+| Products | 25 |
+| Inventory | 25 |
+| Sales Orders | 987 |
+| Order Lines | 2,660 |
+| Shipments | 941 |
+| Invoices | 729 |
+| Payments | 896 |
+| **Total** | **6,461** |
+
+## Project Results
+
+- Successfully validated all 12 required business rules.
+- Implemented a relational database containing over 6,400 records across 11 business entities.
+- Integrated a PostgreSQL cloud database with a Django web application.
+- Successfully deployed the application using Vercel.
+- Applied database management concepts to a simulated real-world business environment.
+
+## Local Development
+
+### Prerequisites
+
+- Python 3.12
+- PostgreSQL database
+- Git
+
+### Installation
+
+Create and activate a virtual environment:
 
 ```bash
 python -m venv .venv
-# macOS / Linux:            source .venv/bin/activate
-# Windows (PowerShell):     .venv\Scripts\Activate.ps1
+```
+
+macOS / Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+Windows (PowerShell):
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```bash
 pip install -r requirements.txt
+```
+
+Configure the required database connection and environment variables before starting the application.
+
+```bash
 python manage.py runserver
 ```
 
-Open http://127.0.0.1:8000/ — then /catalog/, /about/, /contact/.
-(The "unapplied migrations" warning is fine this week: nothing here touches the database yet.)
+Open http://127.0.0.1:8000/ in your browser.
 
-## What is where
+## Author
 
-| Path | What it is | Chapter |
-|---|---|---|
-| `manage.py` | Django's command-line tool. Vercel finds the project by this file. | DfB 2 |
-| `django_project/settings.py` | Configuration. The three Week-5 edits are marked `# WEEK 5`. | DfB 2 |
-| `django_project/urls.py` | Project URLs: `/admin/`, and everything else → `pages.urls`. | DfB 2 |
-| `pages/urls.py` | The four page URLs, each with a name. | DfB 3 |
-| `pages/views.py` | One function per page: `home`, `catalog`, `about`, `contact`. | DfB 3 |
-| `pages/catalog.py` | The catalog as a Python list — a stand-in for the database until Week 6. | — |
-| `templates/base.html` | The layout every page extends: navbar, footer, Bootstrap. | DfB 4, 11 |
-| `templates/pages/*.html` | The four pages. Each one fills `{% block content %}`. | DfB 4 |
-| `static/css/scarlet.css` | Our stylesheet. `{% static %}` finds it; Vercel serves it from a CDN. | DfB 4 |
-| `requirements.txt` | `Django==5.2.17`. Vercel installs from this file. | DfB 1 |
-| `.python-version` | `3.12` — the Python Vercel uses. | — |
-| `.gitignore` | Keeps `.venv/`, `db.sqlite3`, `.env*` and `staticfiles/` out of Git. | — |
+**Maira Rasheed**
 
-## Put it on GitHub, then on Vercel (15 minutes)
-
-1. **GitHub.** In VS Code: Source Control → *Publish to GitHub* → **private** repository named
-   `scarlet-app-<netid>`. Then on github.com: Settings → Collaborators → add your instructor.
-2. **Vercel.** Sign in at vercel.com **with GitHub** (Hobby plan, free). *Add New → Project* →
-   import `scarlet-app-<netid>` → leave every setting as it is → **Deploy**. About a minute later
-   you have `https://scarlet-app-<something>.vercel.app`.
-3. **Prove push-to-deploy.** Change one line (your name on the About page), commit, push.
-   Watch Vercel rebuild. Reload the public URL.
-
-Vercel needs no configuration file for this project: it detects `manage.py`, reads
-`WSGI_APPLICATION` from settings, installs `requirements.txt`, runs `collectstatic` because
-`STATIC_ROOT` is set, and sets the `VERCEL` environment variable — which is what turns `DEBUG` off.
-
-Two rules of the free plan that shape how we work: the repository must be under **your own**
-GitHub account (Hobby cannot deploy private repositories owned by an organization), and Vercel
-deploys only commits **you** authored — so `git config user.email` must be an email on your
-GitHub account.
-
-## Week 6 preview
-
-`pages/catalog.py` disappears. The catalog view reads `products` from PostgreSQL instead, and
-the template does not change — that is the point of separating views from templates.
+Rutgers Business School  
+Business Analytics and Information Technology  
+Class of 2027
